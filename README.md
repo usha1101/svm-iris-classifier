@@ -120,6 +120,23 @@ Open your browser and navigate to:
 
 ---
 
+## 🧪 Testing & Verification
+
+Verify the Flask routes and polynomial SVM inference (`SVC(kernel="poly", C=0.1, gamma=0.1)`) end-to-end using Flask's built-in test client:
+
+```bash
+python -c "import app as m; c = m.app.test_client(); r1 = c.get('/'); r2 = c.post('/', data={'sepal_length':'5.1','sepal_width':'3.5','petal_length':'1.4','petal_width':'0.2'}); print('GET /:', r1.status_code, 'POST /:', r2.status_code, 'setosa:', b'setosa' in r2.data.lower())"
+```
+
+**Verified Output:**
+```text
+GET /: 200 POST /: 200 setosa: True
+```
+
+> **Configuration Note:** No external API keys or `.env` configuration are required—the model trains directly from the bundled `iris_dataset.csv` on startup.
+
+---
+
 ## 🌐 Production Deployment (Gunicorn / Cloud)
 
 To run with Gunicorn in production:
@@ -136,11 +153,10 @@ gunicorn app:app --bind 0.0.0.0:8000
 
 ---
 
-## 👩‍💻 Author
+## Author
 
-**Ushashree M**  
-- B.Tech Artificial Intelligence & Data Science, Reva University  
-- GitHub: [@usha1101](https://github.com/usha1101)  
+**Ushashree M** — Computer Science & Engineering, REVA University  
+GitHub: [@usha1101](https://github.com/usha1101)
 
 ---
 
